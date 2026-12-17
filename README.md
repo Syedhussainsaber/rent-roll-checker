@@ -5,7 +5,7 @@ A sample tool for commercial real estate analysts. It checks a rent roll and exp
 
 ## What it does
 
-- Opens with an invented 14-unit office building: 12 tenant lines and 2 vacant units, checked as of Dec 17, 2026.
+- Opens with an invented 13-unit office building, checked as of Dec 17, 2026. The rent roll has 14 lines: 12 tenant lines (unit 203 is listed twice, on purpose) and 2 vacant units.
 - Upload your own CSV, or download the sample CSV to see the format.
 - Flags five problems, each with a plain reason:
 
@@ -69,7 +69,7 @@ npm install
 npm test
 ```
 
-There are 37 tests, run with Node's built-in test runner. They cover:
+There are 38 tests, run with Node's built-in test runner. They cover:
 - every flag, including its edges: exactly 90 days, today, 91 days, and $1 of rounding;
 - every summary figure;
 - the CSV reader and each of its error messages;

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { COLUMNS, checkFile, checkRows, expectedRentCents, money, readRentRoll, sampleCsv, summarize, type RentRow } from "./rentroll.ts";
+import { COLUMNS, SAMPLE_BUILDING, checkFile, checkRows, expectedRentCents, money, readRentRoll, sampleCsv, summarize, type RentRow } from "./rentroll.ts";
 
 const AS_OF = "2026-12-17";
 const HEADER = COLUMNS.join(",");
@@ -75,6 +75,10 @@ describe("summary", () => {
     assert.equal(sample.length, 14);
     assert.equal(s.tenants, 12);
     assert.equal(s.units, 13);
+  });
+
+  it("the building name states the real unit count", () => {
+    assert.match(SAMPLE_BUILDING, new RegExp(`\\b${summarize(sample, AS_OF).units}-unit\\b`));
   });
 
   it("occupancy is current leased area / total area, counting each unit once", () => {

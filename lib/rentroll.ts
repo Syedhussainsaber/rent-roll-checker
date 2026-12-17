@@ -256,7 +256,7 @@ export function summarize(rows: RentRow[], asOf: string): Summary {
 
 // ---------- Sample data ----------
 
-/** An invented 14-unit building. Dates are set relative to `asOf` so the sample always shows each kind of flag. */
+/** An invented 13-unit building (14 lines: unit 203 is listed twice). Dates are set relative to `asOf` so the sample always shows each kind of flag. */
 export function sampleCsv(asOf: string): string {
   const d = (days: number) => addDays(asOf, days);
   const rows: (string | number)[][] = [
@@ -282,4 +282,4 @@ export function sampleCsv(asOf: string): string {
 /** The date the sample rent roll is checked against. Fixed, so every visitor sees the same flags. */
 export const SAMPLE_AS_OF = "2026-12-17";
 
-export const SAMPLE_BUILDING = "Larkspur Commons, an invented 14-unit office building";
+export const SAMPLE_BUILDING = "Larkspur Commons, an invented 13-unit office building";
