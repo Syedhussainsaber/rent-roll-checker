@@ -80,6 +80,11 @@ export function readRentRoll(text: string): ReadResult {
   }
 
   const header = table[0].map((h) => h.trim().toLowerCase().replace(/\s+/g, "_"));
+  if (header.length === 1) {
+    const raw = table[0][0];
+    const sep = raw.includes(";") ? "semicolons" : raw.includes("\t") ? "tabs" : null;
+    if (sep) return { ok: false, errors: [`This file separates values with ${sep}. Save it as a comma-separated CSV and try again.`] };
+  }
   const missing = COLUMNS.filter((c) => !header.includes(c));
   if (missing.length) {
     return {

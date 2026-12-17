@@ -153,6 +153,14 @@ describe("reading files", () => {
     assert.match((readRentRoll(`${HEADER}\n"101,A\n`) as { errors: string[] }).errors[0], /Line 2: A quoted value is never closed/);
   });
 
+  it("explains a file separated by semicolons or tabs instead of commas", () => {
+    assert.deepEqual(readRentRoll("unit;tenant;area_sqft\n101;A;1000\n"), {
+      ok: false,
+      errors: ["This file separates values with semicolons. Save it as a comma-separated CSV and try again."],
+    });
+    assert.match((readRentRoll("unit\ttenant\n101\tA\n") as { errors: string[] }).errors[0], /separates values with tabs/);
+  });
+
   it("rejects an empty file and a header with no units", () => {
     assert.deepEqual(readRentRoll("  \n"), { ok: false, errors: ["The file is empty."] });
     assert.deepEqual(readRentRoll(`${HEADER}\n\n`), { ok: false, errors: ["The file has a header row but no units."] });

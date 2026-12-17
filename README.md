@@ -69,7 +69,7 @@ npm install
 npm test
 ```
 
-There are 38 tests, run with Node's built-in test runner. They cover:
+There are 39 tests, run with Node's built-in test runner. They cover:
 - every flag, including its edges: exactly 90 days, today, 91 days, and $1 of rounding;
 - every summary figure;
 - the CSV reader and each of its error messages;
